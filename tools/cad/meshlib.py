@@ -1,13 +1,16 @@
 """Triangle processing for the mech bake: welding, hard-surface normals, charts and packing.
 Everything here is in the machine frame (metres, Y up)."""
-import json, math
+import json, math, os
 from pathlib import Path
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / 'tools/cad/cache'
+# IRONWAKE_KIT=1 points the same pipeline at the flight and weapon kit of the playable mode
+KIT = os.environ.get('IRONWAKE_KIT') == '1'
+CACHE = ROOT / ('tools/cad/cache/kit' if KIT else 'tools/cad/cache')
+MANIFEST = ROOT / ('cad/kit.json' if KIT else 'cad/manifest.json')
 
 
 def read_part(name):

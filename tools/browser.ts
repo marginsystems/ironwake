@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net'
 import { homedir } from 'node:os'
 import { extname, join, resolve, sep } from 'node:path'
 import { chromium } from 'playwright-core'
-import type { Page } from 'playwright-core'
+import type { Browser, Page } from 'playwright-core'
 import type { Hook } from '../src/hook.ts'
 
 const TYPES: Record<string, string> = {
@@ -67,34 +67,53 @@ export async function open(query: string, width = 1280, height = 720, root = 'di
     )
   })
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r))
-  const windows = process.platform === 'win32'
-  const soft = process.env.MERGESTORM_BOX === '1' && !windows
-  const browser = await chromium
-    .launch({
-      headless: !windows,
-      channel: windows ? 'chrome' : undefined,
-      executablePath: windows ? undefined : localChrome(),
-      args: [
-        '--mute-audio',
-        '--disable-dev-shm-usage',
-        ...(process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu'] : []),
-        ...(soft ? ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist'] : []),
-      ],
-    })
-    .catch((e: unknown) => {
-      server.close()
-      throw e
-    })
+  const browser = await launch().catch((e: unknown) => {
+    server.close()
+    throw e
+  })
   const close = async (): Promise<void> => {
     await browser.close()
     server.close()
   }
+  return enter(browser, close, `http://127.0.0.1:${(server.address() as AddressInfo).port}/${query}`, width, height)
+}
+
+export async function visit(url: string, width: number, height: number): Promise<Opened> {
+  const browser = await launch()
+  return enter(browser, () => browser.close(), url, width, height, false)
+}
+
+function launch(): Promise<Browser> {
+  const windows = process.platform === 'win32'
+  const soft = process.env.MERGESTORM_BOX === '1' && !windows
+  return chromium.launch({
+    headless: !windows,
+    channel: windows ? 'chrome' : undefined,
+    executablePath: windows ? undefined : localChrome(),
+    args: [
+      '--mute-audio',
+      '--disable-dev-shm-usage',
+      ...(process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu'] : []),
+      ...(soft ? ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist'] : []),
+    ],
+  })
+}
+
+async function enter(
+  browser: Browser,
+  close: () => Promise<void>,
+  url: string,
+  width: number,
+  height: number,
+  wait = true,
+): Promise<Opened> {
   try {
     const page = await browser.newPage({ viewport: { width, height } })
     const errors: string[] = []
     page.on('console', (m) => {
       if (m.type() !== 'error' && m.type() !== 'warning') return
-      errors.push(m.text())
+      const from = m.location().url
+      if (wait || (m.type() === 'error' && from && new URL(from).origin !== new URL(url).origin)) errors.push(m.text())
       if (errors.length < 12) console.log('page:', m.text().slice(0, 1500))
     })
     page.on('pageerror', (e) => {
@@ -104,7 +123,8 @@ export async function open(query: string, width = 1280, height = 720, root = 'di
     page.on('response', (r) => {
       if (r.status() >= 400) console.log(r.status(), new URL(r.url()).pathname)
     })
-    await page.goto(`http://127.0.0.1:${(server.address() as AddressInfo).port}/${query}`)
+    await page.goto(url)
+    if (!wait) return { page, errors, close }
     await page.waitForFunction(
       () => window.ironwake || document.querySelector('#status')?.textContent?.includes('could not'),
       null,

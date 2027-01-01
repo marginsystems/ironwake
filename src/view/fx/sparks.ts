@@ -1,4 +1,5 @@
-import type { IUniform, Mesh } from 'three'
+import { DynamicDrawUsage } from 'three'
+import type { IUniform, InstancedBufferAttribute, Mesh } from 'three'
 import { SPARKS } from '../../sim/lamps.ts'
 import { v3 } from '../../sim/math.ts'
 import type { Triple, V3 } from '../../sim/math.ts'
@@ -50,7 +51,7 @@ const FRAG = `
 varying vec2 vO;varying vec3 vC;varying float vDeep;
 void main(){float r=dot(vO,vO);if(r>1.||behind()<vDeep)discard;float k=(1.-r)*(1.-r);gl_FragColor=vec4(vC*k,0.);}`
 
-export function createSparks(shared: Record<string, IUniform>, fires: readonly Fire[], motion: Motion): Mesh {
+export function createSparks(shared: Record<string, IUniform>, fires: readonly Fire[], motion: Motion | null): Mesh {
   const r = dice(1234)
   const rows = { iA: [] as number[], iB: [] as number[], iC: [] as number[] }
   const put = (p: V3, v: V3, born: number, life: number, size: number, drag: number, kind: number): void => {
@@ -106,6 +107,21 @@ export function createSparks(shared: Record<string, IUniform>, fires: readonly F
       put(at, v3(v.x * k, v.y * k, v.z * k), t + r(0, span) * r(), r(0.5, 1.8), r(0.03, 0.07), r(0.5, 1.5), kind)
     }
   }
+  if (!motion) {
+    for (let i = 0; i < 260; i++) {
+      const life = r(6, 12)
+      put(
+        v3(r(-18, 14), r(0, 24), r(40, 220)),
+        v3(r(0.5, 2.5), r(-0.3, 1.2), r(-0.6, 1)),
+        r(0, life),
+        life,
+        r(0.03, 0.07),
+        0,
+        0,
+      )
+    }
+    return cards(rows, overlay(shared, VERT, FRAG), 4)
+  }
   for (const a of SPARKS)
     spray(a.at, a.t, Math.round(70 * a.power), 7, 2, v3(-Math.sign(a.at.x) * 0.5, 0.2, 0), 0.9, 0.35)
   for (const s of STEPS)
@@ -136,4 +152,42 @@ export function createSparks(shared: Record<string, IUniform>, fires: readonly F
   on(CUES.rise + 2.7, 'shinR', [0, 0, 1], 120, 1, v3(0, 0.6, 0.5))
   on(CUES.release, 'handR', [0, -2, 0], 80, 1, v3(0, 0.8, 0))
   return cards(rows, overlay(shared, VERT, FRAG), 4)
+}
+
+interface Embers {
+  mesh: Mesh
+  put(p: V3, v: V3, born: number, life: number, size: number, drag: number, kind: number): void
+  flush(): void
+}
+
+export function createEmbers(shared: Record<string, IUniform>, n: number): Embers {
+  const blank = (): number[] => new Array<number>(n * 4).fill(0)
+  const a = blank()
+  const b = blank()
+  for (let i = 0; i < n; i++) {
+    a[i * 4 + 3] = -1e6
+    b[i * 4 + 3] = 1
+  }
+  const c = blank().map((_, i) => (i % 4 === 2 || i % 4 === 1 ? 1 : 0))
+  const mesh = cards({ iA: a, iB: b, iC: c }, overlay(shared, VERT, FRAG), 5)
+  const [A, B, C] = ['iA', 'iB', 'iC'].map((k) =>
+    (mesh.geometry.getAttribute(k) as InstancedBufferAttribute).setUsage(DynamicDrawUsage),
+  )
+  const r = dice(77)
+  let i = 0
+  let dirty = false
+  return {
+    mesh,
+    put(p, v, born, life, size, drag, kind) {
+      A.setXYZW(i, p.x, p.y, p.z, born)
+      B.setXYZW(i, v.x, v.y, v.z, life)
+      C.setXYZW(i, size, drag, kind, r())
+      i = (i + 1) % n
+      dirty = true
+    },
+    flush() {
+      if (dirty) A.needsUpdate = B.needsUpdate = C.needsUpdate = true
+      dirty = false
+    },
+  }
 }

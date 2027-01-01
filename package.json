@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:arcade": "vite build --mode arcade",
     "preview": "vite preview",
     "types": "tsc -p .",
     "lint": "eslint .",
@@ -24,7 +25,9 @@
     "bake:export": "node tools/bake/export.ts",
     "film": "node tools/film.ts",
     "play": "node tools/playtest.ts",
-    "pace": "node tools/pace.ts"
+    "pace": "node tools/pace.ts",
+    "sortie": "node tools/sortie.ts",
+    "drive": "node tools/drivetest.ts"
   },
   "dependencies": {
     "three": "^0.180.0"

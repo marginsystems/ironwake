@@ -1,6 +1,15 @@
 # Assets
 
-The code is under the MIT license in `LICENSE`. The assets below keep their own licenses.
+The code of this game is under the MIT license in `LICENSE`. The assets and libraries below keep their own licenses, which were checked against their sources on 2 January 2027.
+
+## Cars
+
+| File | Source | Changes | License |
+| --- | --- | --- | --- |
+| `public/world/models/sedan.glb` | [Fairheaven LT '80 - Low poly model](https://sketchfab.com/3d-models/e2678da920cc4be68dbc193727919ffb) by [Daniel Zhabotinsky](https://sketchfab.com/DanielZhabotinsky) | Badges and plates removed, meshes joined and reduced, textures reduced. Paint is recoloured and some cars are charred in the scene | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `public/world/models/police.glb` | [Fairheaven LT '80 Cop Cruiser - Low poly model](https://sketchfab.com/3d-models/61766c1e6e1e4b2b803c174f33433a74) by [Daniel Zhabotinsky](https://sketchfab.com/DanielZhabotinsky) | As above, with flashing lights added on the roof | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+The prepared files come from [Coastline](https://github.com/marginsystems/coastline). The author does not endorse this game.
 
 ## Sky, surfaces and street props
 
@@ -35,23 +44,21 @@ All from [Poly Haven](https://polyhaven.com), [CC0 1.0](https://polyhaven.com/li
 | `public/world/models/hydrant.glb` | [fire_hydrant](https://polyhaven.com/a/fire_hydrant) | Gonçalo Felício | 86,316 to 3,446 triangles, WebP textures, meshopt compression |
 | `public/world/models/cooler.glb` | [exterior_aircon_unit](https://polyhaven.com/a/exterior_aircon_unit) | Monsta3D | 18,986 to 3,797 triangles, WebP textures, meshopt compression |
 
-## Cars
-
-| File | Source | Changes | License |
-| --- | --- | --- | --- |
-| `public/world/models/sedan.glb` | [Fairheaven LT '80](https://sketchfab.com/3d-models/e2678da920cc4be68dbc193727919ffb) by Daniel Zhabotinsky | Badges and plates removed, meshes joined and reduced, textures reduced. Paint is recoloured and some cars are charred in the scene | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `public/world/models/police.glb` | [Fairheaven LT '80 Cop Cruiser](https://sketchfab.com/3d-models/61766c1e6e1e4b2b803c174f33433a74) by Daniel Zhabotinsky | As above, with flashing lights added on the roof | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-
 ## Motion
 
-The clips in `tools/motion/source` were generated with [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo) (Kimodo-SOMA-RP-v1, [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)). `public/mech/motion.bin` is derived from `kneel-hold-s1` and `brute-walk-s1`: retimed, scaled, cleaned and fitted to the mech. The other two clips were tried and are kept as alternatives. Prompts, seeds and digests are in `tools/motion/source/sources.json`. NVIDIA does not endorse this product.
+The clips in `tools/motion/source` were generated from text prompts with [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo), model [Kimodo-SOMA-RP-v1](https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1), in NVIDIA's public demo. The model is released under the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/), which allows commercial use and under which NVIDIA claims no ownership of outputs. The model itself is not included. `public/mech/motion.bin` is derived from `kneel-hold-s1` and `brute-walk-s1`: retimed, scaled, cleaned and fitted to the mech. `src/sim/generated/gait.ts` holds one averaged stride of `brute-walk-s1`. The other two clips were tried and are kept as alternatives. The files keep 27 of the 77 joints. Prompts, seeds and SHA-256 digests of the original joint positions are in `tools/motion/source/sources.json`. NVIDIA does not endorse this product.
 
 ## Made for this scene
 
+These are covered by the MIT license in `LICENSE`, except where they include the textures above.
+
 - `public/mech/mech.glb` and the files in `cad/` come from `tools/cad/build.sh`.
+- `public/mech/kit.glb` and `cad/kit*.json` come from `tools/cad/kitbuild.sh`.
 - `public/world/light.webp`, `fire.webp`, `floor.webp`, `floorfire.webp`, `probes.bin` and `light.json` were baked with `tools/bake/build.sh`.
-- `public/fx/*.webp` are simulated fire and smoke. The simulators in `tools/fx` are adapted from [Last Rites](https://github.com/marginsystems/fighting-game), MIT.
+- `public/fx/*.webp` are simulated fire and smoke. The simulators in `tools/fx` are adapted from [Last Rites](https://github.com/marginsystems/fighting-game), Copyright (c) 2026 Marat Arguinbaev, MIT.
 
 ## Code
 
 The light probes, the offscreen targets and the mirrored view follow the [Three.js rendering kit](https://github.com/marginsystems/threejs-game-rendering), MIT, Copyright (c) 2026 Margin Systems. The project setup comes from its strict TypeScript starter, and `tools/cad/check_linkage.py` from its CAD skill, which adapts [Caldera Run](https://github.com/marginsystems/caldera-run), MIT, Copyright Margin Systems.
+
+The built game includes [three.js](https://threejs.org), Copyright 2010-2025 three.js authors, MIT, and the [meshoptimizer](https://github.com/zeux/meshoptimizer) decoder, Copyright (c) 2016-2024 Arseny Kapoulkine, MIT (`licenses/meshoptimizer.txt`). The arcade build carries both notices in `THIRD-PARTY-NOTICES.txt`.

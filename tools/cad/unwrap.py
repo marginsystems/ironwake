@@ -8,9 +8,9 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).parent))
-from meshlib import ROOT, CACHE, read_part, face_normals, weld, corner_normals, charts, pack, hard_edges
+from meshlib import ROOT, CACHE, KIT, MANIFEST, read_part, face_normals, weld, corner_normals, charts, pack, hard_edges
 
-MAN = json.loads((ROOT / 'cad/manifest.json').read_text())
+MAN = json.loads(MANIFEST.read_text())
 SIZE = int(sys.argv[1]) if len(sys.argv) > 1 else 4096
 PAD = 6
 
@@ -26,6 +26,8 @@ for r in MAN['rams']:
 for b in MAN['bars']:
     if b['shape'] not in names:
         names.append(b['shape'])
+
+names += MAN.get('foes', [])
 
 MATS = [m for m in MAN['materials'] if m != 'glow'] + ['glow_' + g for g in MAN['glows']]
 
@@ -67,6 +69,8 @@ def visible(V, idx):
 
 
 def weight(name):
+    if KIT:
+        return MAN.get('weights', {}).get(name, 0.6 if '_' in name else 1.0)
     if name in ('head', 'visor'):
         return 1.7
     if name in ('chest', 'doorL', 'doorR', 'pauldronL', 'pauldronR', 'iris'):

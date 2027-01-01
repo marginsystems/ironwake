@@ -5,7 +5,7 @@ import type { Dice } from '../sim/random.ts'
 import { CROSS, FRONT, HEAPS, KERB, POSTS, POST_ARM, POST_HEIGHT, ROAD, SPAN } from '../sim/site.ts'
 import type { Heap } from '../sim/site.ts'
 import type { Kit } from './building.ts'
-import { placed } from './mesh.ts'
+import { createMesher, placed } from './mesh.ts'
 import type { Mesher, Surface } from './mesh.ts'
 import { SKIP, beam, block, box, chunk, shard, slab, tint, tube } from './shapes.ts'
 
@@ -310,6 +310,12 @@ function skyline(kit: Kit): void {
     })
   }
   trim.tint = [1, 1, 1]
+}
+
+export function skylineSize(): { tris: Map<Surface, number>; fires: number } {
+  const kit: Kit = { shell: createMesher(), trim: createMesher([], 0), fires: [], solids: [] }
+  skyline(kit)
+  return { tris: new Map([...kit.trim.layers].map(([s, l]) => [s, l.index.length])), fires: kit.fires.length }
 }
 
 export function ruins(kit: Kit): void {

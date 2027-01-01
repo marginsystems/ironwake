@@ -7,11 +7,11 @@ interface Clock {
   reset(): void
 }
 
-export function createClock(): Clock {
+export function createClock(longest = LONGEST_FRAME): Clock {
   let waiting = 0
   return {
     advance(seconds, tick) {
-      waiting += Math.min(seconds, LONGEST_FRAME)
+      waiting += Math.min(Math.max(0, seconds), longest)
       while (waiting >= STEP) {
         tick()
         waiting -= STEP

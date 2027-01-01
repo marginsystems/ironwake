@@ -161,7 +161,20 @@ async function loadBake(load: Loader, stamp: string): Promise<Bake | null> {
   }
 }
 
-export async function loadLighting(load: Loader, sky: Sky, stamp: string): Promise<Lighting> {
+const OPEN = `
+vec3 fieldAt(vec3 p,vec3 n,float direct,out vec3 warm,out float sky){
+  vec3 c=fieldIn(p,n,direct,warm,sky);
+  vec3 hi=gridOrigin+gridSpacing*(gridCounts-1.);
+  vec3 o=max(max(gridOrigin-p,p-hi),vec3(0.));o.y=max(p.y-hi.y,0.);
+  float k=smoothstep(0.,30.,length(o*vec3(1.5,1.,1.)));
+  float low=exp(-max(p.y,0.)/45.);
+  vec3 glowOut=fireTone*(.05+.1*low)*(.4+.6*clamp(.5-n.y*.5,0.,1.));
+  vec3 amb=ambientTint*tune.z*(.55+.45*n.y)*scales.x*tune.y;
+  warm=mix(warm,glowOut,k);sky=mix(sky,.8,k);
+  return mix(c,amb+glowOut*gains.y*(.5+.5*direct),k);
+}`
+
+export async function loadLighting(load: Loader, sky: Sky, stamp: string, wide = false): Promise<Lighting> {
   const bake = await loadBake(load, stamp)
   const info = bake?.info ?? null
   const lampAt = Array.from({ length: LAMPS }, () => new Vector4())
@@ -212,7 +225,7 @@ export async function loadLighting(load: Loader, sky: Sky, stamp: string): Promi
     let gather = `vec3 warm=vec3(0.);iblIrradiance*=gains.x;`
     let head = ''
     if (bake && info) {
-      head = FIELD
+      head = wide ? FIELD.replace('vec3 fieldAt(', 'vec3 fieldIn(') + OPEN : FIELD
       if (mapped) {
         head += `uniform sampler2D baseMap,fireMap,floorMap,floorFire;uniform vec4 floorBox;varying vec2 vBake;`
         const read =

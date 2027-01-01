@@ -30,7 +30,7 @@ interface Debris {
   update(t: number): void
 }
 
-function rock(): BufferGeometry {
+export function rock(): BufferGeometry {
   const g = new DodecahedronGeometry(0.6, 0)
   const p = g.getAttribute('position')
   for (let i = 0; i < p.count; i++) {

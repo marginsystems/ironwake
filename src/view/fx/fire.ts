@@ -53,6 +53,7 @@ export async function createFire(
   load: Loader,
   shared: Record<string, IUniform>,
   fires: readonly Fire[],
+  scripted = true,
 ): Promise<Mesh> {
   const book = await load.texture('fx/fire.webp')
   book.flipY = false
@@ -103,7 +104,7 @@ export async function createFire(
       )
     }
   }
-  for (const st of STEPS)
+  for (const st of scripted ? STEPS : [])
     for (let i = 0; i < 4; i++) {
       const a = r(0, 6.28)
       add(
@@ -127,7 +128,7 @@ export async function createFire(
       uPic: { value: of((o) => new Vector4(o.pic[0], o.pic[1], o.at, o.cols)) },
       uMove: { value: of((o) => new Vector4(o.movePic[0], o.movePic[1], o.moveAt, o.moveCols)) },
       uView: { value: of((o) => new Vector3(o.view[0], o.view[1], o.move)) },
-      steps: { value: STEPS.map((s) => new Vector4(s.at.x, s.at.z, s.t, s.power)) },
+      steps: { value: STEPS.map((s) => new Vector4(s.at.x, s.at.z, scripted ? s.t : 1e9, s.power)) },
     },
     VERT,
     FRAG,

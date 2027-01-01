@@ -85,7 +85,7 @@ Measured over the whole thirty seconds on an NVIDIA A10G in Chrome on Windows at
 
 ## Build size
 
-The budget is 70 MB. The build is about 58 MB: 33 MB of scanned surfaces, 14 MB for the mech, 7 MB of props.
+The budget is 70 MB. The build is about 64 MB: 33 MB of scanned surfaces, 14 MB for the mech, 6 MB for the kit of the playable mode, 7 MB of props.
 
 ## Capture
 

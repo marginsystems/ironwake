@@ -11,11 +11,11 @@ import type { Fire } from '../../sim/types.ts'
 import { BURST, JET, ROLL, WISP } from './smoke.ts'
 import type { Puff } from './smoke.ts'
 
-const SOOT: Triple = [0.1, 0.09, 0.085]
-const STEAM: Triple = [1.0, 1.05, 1.12]
-const DUST: Triple = [0.38, 0.33, 0.29]
+export const SOOT: Triple = [0.1, 0.09, 0.085]
+export const STEAM: Triple = [1.0, 1.05, 1.12]
+export const DUST: Triple = [0.38, 0.33, 0.29]
 
-export function plumes(fires: readonly Fire[], motion: Motion): Puff[] {
+export function plumes(fires: readonly Fire[], motion: Motion | null): Puff[] {
   const r = dice(8080)
   const out: Puff[] = []
   const jit = (k: number): V3 => v3(r(-k, k), r(-k, k), r(-k, k))
@@ -65,6 +65,7 @@ export function plumes(fires: readonly Fire[], motion: Motion): Puff[] {
     })
   }
 
+  if (!motion) return out
   const m = createMachine()
   const posed = (t: number): void => {
     perform(motion, m, t, channels(t))

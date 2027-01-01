@@ -1,6 +1,6 @@
 # Ironwake, for agents
 
-A thirty-second cinematic: a giant mech wakes in a burning city and walks toward the camera. Three.js, Vite, strict TypeScript, no framework. Read this file first, then the notes in `docs` on the part you change.
+A thirty-second cinematic: a giant mech wakes in a burning city and walks toward the camera. `?play=1` opens a playable mode in the same city, described in `docs/play.md`. Three.js, Vite, strict TypeScript, no framework. Read this file first, then the notes in `docs` on the part you change.
 
 ## Commands
 
@@ -14,6 +14,11 @@ A thirty-second cinematic: a giant mech wakes in a burning city and walks toward
 | `npm run film` | records the scene to `shots/ironwake.mp4` |
 | `npm run play` | tries the controls in a browser |
 | `npm run pace` | frame times at several moments |
+| `npm run build:arcade` | the build for Open Web Arcade, which opens the game by default |
+| `npm run sortie` | still frames along a scripted route through the playable mode |
+| `npm run drive` | plays the game with real keyboard and mouse input and checks `gameplayState()`. `npm run drive shots/live 1280x720 <address>` does it on a hosted build |
+| `bash tools/cad/kitbuild.sh` | rebuilds the flight kit, the cannon and the enemies, about 3 minutes on 8 cores |
+| `python tools/motion/gait.py` | cuts the looping stride for the playable mode |
 | `bash tools/cad/build.sh` | rebuilds the mech and audits its clearances, about 11 minutes on 8 cores |
 | `python tools/motion/fit.py` | refits the motion (needs numpy and scipy) |
 | `bash tools/bake/build.sh` | rebakes the light of the city, about 3 minutes on 8 cores |
@@ -26,11 +31,12 @@ The Python tools need [uv](https://docs.astral.sh/uv/). Run `npm run format` aft
 | Folder | What lives there |
 | --- | --- |
 | `src/sim` | rig, inverse kinematics, motion, timeline, camera, lamps, debris and the layout of the city. No Three.js, no DOM, no clock, no `Math.random` |
-| `src/sim/generated` | written by `tools/cad/spec.py` and `tools/motion/fit.py`. Do not edit |
+| `src/sim/generated` | written by `tools/cad/spec.py`, `tools/cad/kitspec.py`, `tools/motion/fit.py` and `tools/motion/gait.py`. Do not edit |
 | `src/world` | geometry of the city and its light atlas, shared by the scene and the bake |
 | `src/view` | renderer, light, mech, city, street and effects. It reads the simulation and never changes it |
-| `src/input.ts`, `src/loop.ts`, `src/main.ts`, `src/hook.ts` | keys, the clock, what ties the parts together, and the handle for capture tools |
-| `cad` | manifest, masses and clearance audit of the mech |
+| `src/input.ts`, `src/loop.ts`, `src/main.ts`, `src/hook.ts`, `src/lens.ts` | keys, the clock, what ties the parts together, and the handle for capture tools |
+| `src/play.ts`, `src/controls.ts`, `src/hud.ts`, `src/menu.ts`, `src/entry.ts`, `src/view/play` | the playable mode. Its rules are `game`, `gait`, `pilot`, `flight`, `chase`, `combat`, `arena`, `kit` and `rubble` in `src/sim` |
+| `cad` | manifest, masses and clearance audit of the mech, and the same for the kit (`kit*.json`) |
 | `tools/cad`, `tools/motion`, `tools/bake`, `tools/assets`, `tools/fx` | the pipelines that make `public/` |
 | `test` | one test file per part, named after it |
 | `tools` | the checks and the capture tools |
@@ -51,6 +57,7 @@ The Python tools need [uv](https://docs.astral.sh/uv/). Run `npm run format` aft
 - Every moment looks the same however it is reached. `test/world.test.ts` checks it. Derive motion and effects from `t` alone.
 - A change to the CAD sources needs a rebuilt mech. A change to the city's geometry or fires needs a new bake. Tests fail until then.
 - After changing joint limits, refit the motion.
+- The default address of `npm run build` stays the cinematic. Only `npm run build:arcade` opens the game there. The playable mode extends the shared scene only through the optional `Live` hooks in `src/view/stage.ts` and never changes the geometry or fires that the bake covers.
 - New third-party assets go into `ASSETS.md` with their license.
 - The budget in `tools/build-budget.json`. Raise it only with a reason in the pull request.
 

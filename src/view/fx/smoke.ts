@@ -107,22 +107,30 @@ void main(){
   gl_FragColor=vec4(col*alpha+fire*alpha,alpha);
 }`
 
-interface Smoke {
+export interface Smoke {
   mesh: Mesh
   count: number
+  emit(p: Puff): void
   update(t: number, camera: Camera): void
 }
 
-export async function createSmoke(load: Loader, shared: Record<string, IUniform>, puffs: Puff[]): Promise<Smoke> {
+export async function createSmoke(
+  load: Loader,
+  shared: Record<string, IUniform>,
+  puffs: Puff[],
+  spare = 0,
+): Promise<Smoke> {
   const books: Texture[] = await Promise.all([load.texture('fx/smoke.webp'), load.texture('fx/smoke-light.webp')])
   const [solid, light] = books
   for (const t of books) {
     t.flipY = false
     t.needsUpdate = true
   }
-  const n = puffs.length
+  const n = puffs.length + spare
   const data = new Float32Array(n * STRIDE)
-  puffs.forEach((p, i) => {
+  for (let i = puffs.length; i < n; i++) data.set([0, 0, 0, -1e6, 0, 0, 0, 1], i * STRIDE)
+  let next = 0
+  const write = (p: Puff, i: number): void => {
     data.set(
       [
         p.at.x,
@@ -140,7 +148,7 @@ export async function createSmoke(load: Loader, shared: Record<string, IUniform>
         p.kind,
         p.solid,
         p.heat ?? 0,
-        (i * 0.618) % 1,
+        (i * 0.618 + (spare ? p.born * 0.37 : 0)) % 1,
         p.drag,
         p.lift,
         p.from ?? 0,
@@ -156,7 +164,8 @@ export async function createSmoke(load: Loader, shared: Record<string, IUniform>
       ],
       i * STRIDE,
     )
-  })
+  }
+  puffs.forEach(write)
   const mat = overlay({ ...shared, solidBook: { value: solid }, lightBook: { value: light } }, VERT, FRAG)
   const mesh = cards({}, mat, 3)
   const live = new InstancedInterleavedBuffer(new Float32Array(n * STRIDE), STRIDE).setUsage(DynamicDrawUsage)
@@ -169,6 +178,11 @@ export async function createSmoke(load: Loader, shared: Record<string, IUniform>
   return {
     mesh,
     count: n,
+    emit(p) {
+      if (!spare) return
+      write(p, puffs.length + next)
+      next = (next + 1) % spare
+    },
     update(t, camera) {
       const e = camera.matrixWorldInverse.elements
       order.length = 0

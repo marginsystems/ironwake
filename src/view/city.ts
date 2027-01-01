@@ -237,6 +237,43 @@ async function props(load: Loader, light: Lighting, root: Group): Promise<void> 
   }
 }
 
+export function shellMesh(p: Part, fixed: boolean, light: Lighting, maps: Map<Textured, Maps>): Mesh {
+  let m: MeshStandardMaterial
+  const lit = fixed ? 'atlas' : 'still'
+  if (p.surface === 'ember') {
+    m = new MeshStandardMaterial({ roughness: 1 })
+    light.apply(m, 'still', EMBER)
+  } else if (p.surface === 'dark') {
+    m = new MeshStandardMaterial({ color: new Color(0.01, 0.01, 0.01), roughness: 1 })
+    light.apply(m, lit)
+  } else if (p.surface === 'pane') {
+    m = new MeshStandardMaterial({
+      color: new Color(0.02, 0.022, 0.025),
+      roughness: 0.12,
+      metalness: 0.7,
+      side: DoubleSide,
+    })
+    light.apply(m, lit)
+  } else {
+    m = surface(maps, p.surface)
+    const grey = LOOKS[p.surface].grey ?? 0
+    light.apply(m, lit, {
+      key: 'wall',
+      head: 'uniform float grey;',
+      uniforms: { grey: { value: grey } },
+      color: WEATHER,
+      rough: DAMP,
+    })
+  }
+  m.vertexColors = true
+  m.shadowSide = DoubleSide
+  const mesh = new Mesh(geometry(p), m)
+  mesh.castShadow = p.surface !== 'ember' && p.surface !== 'pane'
+  mesh.receiveShadow = true
+  mesh.matrixAutoUpdate = false
+  return mesh
+}
+
 export async function createCity(
   load: Loader,
   light: Lighting,
@@ -244,44 +281,8 @@ export async function createCity(
   maps: Map<Textured, Maps>,
 ): Promise<City> {
   const root = new Group()
-  const add = (p: Part, fixed: boolean): void => {
-    let m: MeshStandardMaterial
-    const lit = fixed ? 'atlas' : 'still'
-    if (p.surface === 'ember') {
-      m = new MeshStandardMaterial({ roughness: 1 })
-      light.apply(m, 'still', EMBER)
-    } else if (p.surface === 'dark') {
-      m = new MeshStandardMaterial({ color: new Color(0.01, 0.01, 0.01), roughness: 1 })
-      light.apply(m, lit)
-    } else if (p.surface === 'pane') {
-      m = new MeshStandardMaterial({
-        color: new Color(0.02, 0.022, 0.025),
-        roughness: 0.12,
-        metalness: 0.7,
-        side: DoubleSide,
-      })
-      light.apply(m, lit)
-    } else {
-      m = surface(maps, p.surface)
-      const grey = LOOKS[p.surface].grey ?? 0
-      light.apply(m, lit, {
-        key: 'wall',
-        head: 'uniform float grey;',
-        uniforms: { grey: { value: grey } },
-        color: WEATHER,
-        rough: DAMP,
-      })
-    }
-    m.vertexColors = true
-    m.shadowSide = DoubleSide
-    const mesh = new Mesh(geometry(p), m)
-    mesh.castShadow = p.surface !== 'ember' && p.surface !== 'pane'
-    mesh.receiveShadow = true
-    mesh.matrixAutoUpdate = false
-    root.add(mesh)
-  }
-  world.shell.forEach((p) => add(p, true))
-  world.trim.forEach((p) => add(p, false))
+  world.shell.forEach((p) => root.add(shellMesh(p, true, light, maps)))
+  world.trim.forEach((p) => root.add(shellMesh(p, false, light, maps)))
   await props(load, light, root)
 
   const bulbs = SIGNALS.map((s) => {

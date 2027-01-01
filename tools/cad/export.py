@@ -1,5 +1,5 @@
 """Builds every part, writes STEP solids, per-material STL tessellations and mass properties."""
-import json, math, struct, sys, time, warnings
+import importlib, json, math, os, struct, sys, time, warnings
 warnings.filterwarnings('ignore')
 from multiprocessing import Pool
 from pathlib import Path
@@ -16,8 +16,10 @@ from OCP.GProp import GProp_GProps
 
 sys.path.insert(0, str(Path(__file__).parent))
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / 'tools/cad/cache'
-MAN = json.loads((ROOT / 'cad/manifest.json').read_text())
+KIT = os.environ.get('IRONWAKE_KIT') == '1'
+CACHE = ROOT / ('tools/cad/cache/kit' if KIT else 'tools/cad/cache')
+MAN = json.loads((ROOT / ('cad/kit.json' if KIT else 'cad/manifest.json')).read_text())
+PARTS = 'kitparts' if KIT else 'parts'
 
 
 def tess(s, lin, ang):
@@ -69,7 +71,7 @@ def props(s):
 
 
 def build(name):
-    import parts
+    parts = importlib.import_module(PARTS)
     t0 = time.time()
     part = parts.make(name)
     d = CACHE / name
@@ -120,11 +122,11 @@ def build(name):
 
 
 if __name__ == '__main__':
-    import parts
+    parts = importlib.import_module(PARTS)
     names = [a for a in sys.argv[1:] if not a.startswith('-')] or parts.names()
     CACHE.mkdir(parents=True, exist_ok=True)
     with Pool(8) as p:
         infos = p.map(build, names, chunksize=1)
     print('total triangles (unique)', sum(i['triangles'] for i in infos))
     if len(names) == len(parts.names()):
-        (ROOT / 'cad/mass.json').write_text(json.dumps({i['name']: i['mass'] for i in infos}, indent=1) + '\n')
+        (ROOT / ('cad/kit-mass.json' if KIT else 'cad/mass.json')).write_text(json.dumps({i['name']: i['mass'] for i in infos}, indent=1) + '\n')

@@ -1,0 +1,31 @@
+type Triple = [number, number, number]
+
+type KitRow = [
+  name: string,
+  parent: string,
+  shape: string,
+  kind: 'hinge' | 'slide',
+  at: Triple,
+  axis: Triple,
+  lo: number,
+  hi: number,
+  turn: number,
+  channel: string,
+  gain: number,
+  offset: number,
+]
+
+// dims
+interface Kit {
+  version: number
+  name: string
+  clearance: number
+  dims: KitDims
+  jet: Record<string, number>
+  stages: Record<string, [number, number]>
+  links: KitRow[]
+  foes: string[]
+  foe: FoeDims
+  glows: string[]
+}
+

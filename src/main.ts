@@ -1,10 +1,12 @@
-import { Vector3, Vector4 } from 'three'
+import { wantsGame } from './entry.ts'
 import type { Hook, Report } from './hook.ts'
 import { command } from './input.ts'
 import type { Command } from './input.ts'
+import { fixedView, tune } from './lens.ts'
 import { createClock } from './loop.ts'
+import { filmMenu } from './menu.ts'
 import { CUTS, cutAt } from './sim/camera.ts'
-import { STEP, distance, vec } from './sim/math.ts'
+import { STEP } from './sim/math.ts'
 import { LENGTH } from './sim/motion.ts'
 import type { Shot } from './sim/types.ts'
 import { createWorld, pose, seek, step } from './sim/world.ts'
@@ -27,8 +29,14 @@ const time = find('#time', HTMLSpanElement)
 const title = find('#title', HTMLDivElement)
 const query = new URLSearchParams(location.search)
 const film = query.has('film')
+const arcade = import.meta.env.MODE === 'arcade'
 
 async function start(): Promise<void> {
+  if (wantsGame(query, arcade)) {
+    const { startPlay } = await import('./play.ts')
+    return startPlay(canvas, (k) => (fill.style.width = `${Math.round(k * 100)}%`), query, arcade)
+  }
+  if (arcade && !film) filmMenu(arcade)
   const loaded = await loadScene(canvas, import.meta.env.BASE_URL, (k) => {
     fill.style.width = `${Math.round(k * 100)}%`
   })
@@ -84,19 +92,7 @@ async function start(): Promise<void> {
       return report()
     },
     view(eye, at, fov = 45) {
-      view =
-        eye && at
-          ? {
-              eye: vec(eye),
-              target: vec(at),
-              fov,
-              roll: 0,
-              focus: distance(vec(eye), vec(at)),
-              aperture: 0,
-              exposure: 1,
-              index: -1,
-            }
-          : undefined
+      view = fixedView(eye, at, fov)
       if (!film) draw()
     },
     shot(quality = 0.9) {
@@ -105,16 +101,7 @@ async function start(): Promise<void> {
     },
     report,
     tune(name, values) {
-      if (name === 'exposure') stage.exposure = values[0]
-      else if (name === 'fog') stage.optics.fogGain.value = values[0]
-      else if (name === 'look') stage.optics.look.value.fromArray(values)
-      else if (name === 'moon') stage.sky.moon.intensity = values[0]
-      else if (name === 'shadows') stage.sky.moon.shadow.intensity = values[0]
-      else {
-        const v: unknown = stage.light.uniforms[name]?.value
-        if (v instanceof Vector4 || v instanceof Vector3) v.fromArray(values)
-        else if (typeof v === 'number') stage.light.uniforms[name].value = values[0]
-      }
+      tune(stage, name, values)
       dirty = true
     },
   }

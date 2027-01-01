@@ -27,3 +27,14 @@ test('a long pause does not run hundreds of ticks', () => {
   createClock().advance(30, () => ticks++)
   assert.ok(ticks <= 6)
 })
+
+test('a frame stamped before the clock started does not hold it back', () => {
+  const clock = createClock()
+  let ticks = 0
+  assert.equal(
+    clock.advance(-40, () => ticks++),
+    0,
+  )
+  clock.advance(STEP * 2, () => ticks++)
+  assert.equal(ticks, 2)
+})

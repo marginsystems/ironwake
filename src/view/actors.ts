@@ -11,8 +11,10 @@ import {
   SkinnedMesh,
   Vector3,
 } from 'three'
-import type { InterleavedBufferAttribute, Object3D } from 'three'
+import type { InterleavedBufferAttribute, Object3D, Texture } from 'three'
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js'
 import { GLOW_COLOR } from '../sim/lamps.ts'
+import type { Pose } from '../sim/math.ts'
 import { LINKS, PIECES } from '../sim/rig.ts'
 import type { Machine } from '../sim/rig.ts'
 import { GLOWS } from '../sim/systems.ts'
@@ -30,7 +32,7 @@ const SHINE: Record<string, number> = { core: 5, eyes: 7, vents: 5, lamps: 7, be
 
 type Attr = BufferAttribute | InterleavedBufferAttribute
 
-function source(root: Object3D, name: string): BufferGeometry {
+export function source(root: Object3D, name: string): BufferGeometry {
   const o = root.getObjectByName(name)
   if (!(o instanceof Mesh)) throw Error(`mech.glb has no part ${name}`)
   return o.geometry as BufferGeometry
@@ -52,18 +54,45 @@ function checkAxes(root: Object3D): void {
   }
 }
 
-export async function loadMech(load: Loader, light: Lighting, sharp: number): Promise<Mech> {
-  const [gltf, detail, grain] = await Promise.all([
-    load.model('mech/mech.glb'),
-    load.texture('mech/detail.webp'),
-    load.texture('mech/detail_normal.webp'),
-  ])
-  checkAxes(gltf.scene)
+interface Grain {
+  detail: Texture
+  grain: Texture
+}
+
+interface Skin {
+  root: Group
+  mesh: SkinnedMesh
+  bones: Bone[]
+  tones: Vector3[]
+  triangles: number
+}
+
+export async function loadGrain(load: Loader, sharp: number): Promise<Grain> {
+  const [detail, grain] = await Promise.all([load.texture('mech/detail.webp'), load.texture('mech/detail_normal.webp')])
   for (const t of [detail, grain]) {
     t.wrapS = t.wrapT = RepeatWrapping
     t.anisotropy = sharp
   }
-  const shapes = [...LINKS.map((l) => l.shape), ...PIECES.map((p) => p.shape)]
+  return { detail, grain }
+}
+
+interface Hurt {
+  per: number
+  slots: number
+  values: number[]
+}
+
+export function skin(
+  gltf: GLTF,
+  shapes: string[],
+  circuits: number,
+  light: Lighting,
+  maps: Grain,
+  sharp: number,
+  hurt?: Hurt,
+): Skin {
+  checkAxes(gltf.scene)
+  const { detail, grain } = maps
   const parts = shapes.map((s) => source(gltf.scene, s))
   const nv = parts.reduce((n, g) => n + g.getAttribute('position').count, 0)
   const ni = parts.reduce((n, g) => n + (g.index?.count ?? 0), 0)
@@ -113,14 +142,19 @@ export async function loadMech(load: Loader, light: Lighting, sharp: number): Pr
   mat.normalScale.copy(src.normalScale)
   for (const t of [mat.map, mat.normalMap, mat.roughnessMap]) if (t) t.anisotropy = sharp
 
-  const tones = [new Vector3(), ...GLOWS.map(() => new Vector3())]
+  const tones = Array.from({ length: circuits + 1 }, () => new Vector3())
   const extra: Extra = {
-    key: 'mech',
-    body: true,
-    uniforms: { circuits: { value: tones }, detail: { value: detail }, grain: { value: grain } },
-    vertexHead: 'attribute float circuit;varying float vCircuit;',
-    vertex: 'vCircuit=circuit;',
-    head: `uniform vec3 circuits[${tones.length}];uniform sampler2D detail,grain;varying float vCircuit;vec3 tw;vec3 tn;vec3 dt;`,
+    key: hurt ? `foes${hurt.slots}` : circuits === GLOWS.length ? 'mech' : `mech${circuits}`,
+    body: !hurt,
+    uniforms: {
+      circuits: { value: tones },
+      detail: { value: detail },
+      grain: { value: grain },
+      ...(hurt ? { hurt: { value: hurt.values } } : {}),
+    },
+    vertexHead: `attribute float circuit;varying float vCircuit;${hurt ? `uniform float hurt[${hurt.slots}];varying float vHurt;` : ''}`,
+    vertex: `vCircuit=circuit;${hurt ? `vHurt=hurt[int(skinIndex.x+.5)/${hurt.per}];` : ''}`,
+    head: `uniform vec3 circuits[${tones.length}];uniform sampler2D detail,grain;varying float vCircuit;vec3 tw;vec3 tn;vec3 dt;${hurt ? 'varying float vHurt;' : ''}`,
     color: `tn=normalize(localN);tw=pow(abs(tn),vec3(4.));tw/=dot(tw,vec3(1.));
       vec3 tp=localP*.9;
       dt=texture2D(detail,tp.zy).rgb*tw.x+texture2D(detail,tp.xz).rgb*tw.y+texture2D(detail,tp.xy).rgb*tw.z;
@@ -130,7 +164,7 @@ export async function loadMech(load: Loader, light: Lighting, sharp: number): Pr
     normal: `vec2 gx=texture2D(grain,tp.zy).xy*2.-1.,gy=texture2D(grain,tp.xz).xy*2.-1.,gz=texture2D(grain,tp.xy).xy*2.-1.;
       vec2 bump=(gx*tw.x+gy*tw.y+gz*tw.z)*.35;
       normal=normalize(normal+vec3(bump,0.));`,
-    glow: `int ci=int(vCircuit+.5);if(ci>0){float face=clamp(dot(normal,normalize(vViewPosition)),0.,1.);totalEmissiveRadiance+=circuits[ci]*(.75+.5*dt.r)*(.55+.6*face);}`,
+    glow: `int ci=int(vCircuit+.5);if(ci>0){float face=clamp(dot(normal,normalize(vViewPosition)),0.,1.);totalEmissiveRadiance+=circuits[ci]*(.75+.5*dt.r)*(.55+.6*face);}${hurt ? 'float rim=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);totalEmissiveRadiance+=vec3(1.,.55,.3)*vHurt*1.6+vec3(.9,.12,.05)*rim*rim*.7+vec3(.05,.012,.008);' : ''}`,
   }
   light.apply(mat, 'moving', extra)
 
@@ -147,18 +181,26 @@ export async function loadMech(load: Loader, light: Lighting, sharp: number): Pr
   )
   mesh.frustumCulled = false
   mesh.castShadow = mesh.receiveShadow = true
+  return { root, mesh, bones, tones, triangles: ni / 3 }
+}
+
+export function put(b: Object3D, p: Pose): void {
+  b.position.set(p.p.x, p.p.y, p.p.z)
+  b.quaternion.set(p.q.x, p.q.y, p.q.z, p.q.w)
+}
+
+export async function loadMech(load: Loader, light: Lighting, sharp: number): Promise<Mech> {
+  const [gltf, maps] = await Promise.all([load.model('mech/mech.glb'), loadGrain(load, sharp)])
+  const shapes = [...LINKS.map((l) => l.shape), ...PIECES.map((p) => p.shape)]
+  const { root, mesh, bones, tones, triangles } = skin(gltf, shapes, GLOWS.length, light, maps, sharp)
   const base = GLOWS.map((n) => new Vector3(...GLOW_COLOR[n]).multiplyScalar(SHINE[n] ?? 3.5))
 
   return {
     root,
     mesh,
-    triangles: ni / 3,
+    triangles,
     place(m, lit) {
-      for (let i = 0; i < bones.length; i++) {
-        const p = i < LINKS.length ? m.poses[i] : m.parts[i - LINKS.length]
-        bones[i].position.set(p.p.x, p.p.y, p.p.z)
-        bones[i].quaternion.set(p.q.x, p.q.y, p.q.z, p.q.w)
-      }
+      for (let i = 0; i < bones.length; i++) put(bones[i], i < LINKS.length ? m.poses[i] : m.parts[i - LINKS.length])
       base.forEach((c, i) => tones[i + 1].copy(c).multiplyScalar(lit[i]))
     },
   }

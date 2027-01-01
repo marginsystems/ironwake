@@ -13,9 +13,9 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinat
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).parent))
-from meshlib import ROOT, CACHE, FU, FV
+from meshlib import ROOT, CACHE, FU, FV, KIT, MANIFEST
 
-MAN = json.loads((ROOT / 'cad/manifest.json').read_text())
+MAN = json.loads(MANIFEST.read_text())
 L = np.load(CACHE / 'layout.npz')
 INFO = json.loads((CACHE / 'layout.json').read_text())
 AO = np.load(CACHE / 'ao.npz')
@@ -195,7 +195,7 @@ col = np.array([s['color'] for s in spec])[M]
 rough = np.array([s['rough'] for s in spec])[M]
 metal = np.array([s['metal'] for s in spec])[M]
 is_ = lambda *ms: np.isin(M, [MATS.index(m) for m in ms])
-paint = is_('armor', 'accent', 'bone', 'hazard', 'dark')
+paint = is_('armor', 'accent', 'bone', 'hazard', 'dark', *MAN.get('paints', []))
 bare = is_('frame', 'steel', 'brass')
 chrome, rubber = is_('chrome'), is_('rubber')
 glow = M >= MATS.index('glow_' + MAN['glows'][0])
@@ -206,7 +206,12 @@ texel = 1 / S
 sys.path.insert(0, str(Path(__file__).parent))
 from kin import assembly
 rest = {}
-for shape, _, R, t in assembly(MAN, {}, (0, MAN['body']['stand'], 0)):
+if KIT:
+    from kitspec import assemble
+    pieces = assemble({}, {}, t=(0, MAN['body']['stand'], 0)) + [(n, n, np.eye(3), np.array([0, 12.0, 0])) for n in MAN['foes']]
+else:
+    pieces = assembly(MAN, {}, (0, MAN['body']['stand'], 0))
+for shape, _, R, t in pieces:
     rest.setdefault(shape, (R, t))
 RR = np.array([rest[n][0] for n in NAMES])
 TT = np.array([rest[n][1] for n in NAMES])
@@ -215,7 +220,7 @@ world = np.einsum('nij,nj->ni', RR[P], pos) + TT[P]
 # ---- panel seams and rivets on painted plate
 big = np.array([0 if ('_' in n or n.startswith(('finger', 'tip', 'thumb', 'head', 'visor', 'hand'))) else 1 for n in NAMES])[P]
 seam, pid, rivet = panels(np.c_[u2 + shift, v2 + shift, P * 8 + D], 1.5, 11)
-plate = (is_('armor', 'dark', 'bone') & (big > 0)).astype(float) * ss(0.06, 0.14, d_out) * ss(0.03, 0.1, d_in)
+plate = (is_('armor', 'dark', 'bone', *MAN.get('paints', [])) & (big > 0)).astype(float) * ss(0.06, 0.14, d_out) * ss(0.03, 0.1, d_in)
 sw = np.maximum(0.011, texel * 0.8)
 groove = (1 - ss(sw * 0.5, sw * 1.6, seam)) * plate
 lip = ss(sw, sw * 1.8, seam) * (1 - ss(sw * 1.8, sw * 3.2, seam)) * plate
@@ -262,7 +267,9 @@ def mark(part, text, centre, right, up, facing, tall, color):
 
 A = lambda *v: np.array(v, float)
 white, ink = (0.62, 0.6, 0.55), (0.03, 0.03, 0.03)
-for s, sx in (('L', 1), ('R', -1)):
+for mk in MAN.get('marks', []):
+    mark(mk['part'], mk['text'], A(*mk['at']), A(*mk['right']), A(*mk['up']), A(*mk['facing']), mk['tall'], white if mk['ink'] == 'white' else ink)
+for s, sx in (() if KIT else (('L', 1), ('R', -1))):
     mark('pauldron' + s, '09', A(sx * 3.05, -1.55, 0), A(0, 0, -sx), A(0, 1, 0), A(sx, 0, 0), 0.75, white)
     mark('shin' + s, '09' if sx > 0 else 'IW', A(0, -2.6, 1.6), A(1, 0, 0), A(0, 1, 0), A(0, 0, 1), 0.42, white)
     mark('chest', '09' if sx > 0 else 'IW', A(sx * 2.55, 3.65, 4.1), A(1, 0, 0), A(0, 1, 0), A(0, 0, 1), 0.5, ink)

@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from meshlib import ROOT, CACHE
+from meshlib import ROOT, CACHE, KIT, MANIFEST
 
-MAN = json.loads((ROOT / 'cad/manifest.json').read_text())
+MAN = json.loads(MANIFEST.read_text())
 L = np.load(CACHE / 'layout.npz')
 INFO = json.loads((CACHE / 'layout.json').read_text())
 SIZE = int(L['size'])
@@ -82,9 +82,9 @@ doc['buffers'].append(dict(byteLength=len(blob)))
 js = json.dumps(doc, separators=(',', ':')).encode()
 js += b' ' * (-len(js) % 4)
 data = struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + bytes(blob)
-out = ROOT / 'public/mech/mech.glb'
+out = ROOT / ('public/mech/kit.glb' if KIT else 'public/mech/mech.glb')
 out.write_bytes(data)
-src = hashlib.sha256(b''.join((ROOT / 'tools/cad' / f).read_bytes() for f in ('kin.py', 'kit.py', 'common.py', 'leg.py', 'arm.py', 'hull.py', 'parts.py', 'clear.py'))).hexdigest()
-(ROOT / 'cad/build.json').write_text(json.dumps(dict(source=src[:16], parts=len(INFO['names']), vertices=verts, triangles=tris, atlas=SIZE,
+src = hashlib.sha256(b''.join((ROOT / 'tools/cad' / f).read_bytes() for f in (('kin.py', 'kit.py', 'common.py', 'kitspec.py', 'kitparts.py', 'kitfoes.py') if KIT else ('kin.py', 'kit.py', 'common.py', 'leg.py', 'arm.py', 'hull.py', 'parts.py', 'clear.py')))).hexdigest()
+(ROOT / ('cad/kit-build.json' if KIT else 'cad/build.json')).write_text(json.dumps(dict(source=src[:16], parts=len(INFO['names']), vertices=verts, triangles=tris, atlas=SIZE,
                                                      texelsPerMetre=round(float(L['density']), 1), bytes=len(data)), indent=1) + '\n')
-print(f'mech.glb {len(data) / 1e6:.1f} MB, {verts} vertices, {tris} triangles')
+print(f'{out.name} {len(data) / 1e6:.1f} MB, {verts} vertices, {tris} triangles')

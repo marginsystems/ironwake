@@ -36,7 +36,7 @@ export interface Built {
   stamp: string
 }
 
-function part(l: Layer, light: Float32Array): Part {
+export function part(l: Layer, light: Float32Array): Part {
   return {
     surface: l.surface,
     position: new Float32Array(l.position),

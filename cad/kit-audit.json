@@ -1,0 +1,1179 @@
+{
+ "checks": 6050,
+ "spacing": 0.12,
+ "method": "distance between surface samples; gaps above 1 m are reported as 1",
+ "pairs": {
+  "wingL / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / head": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / pelvis": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / pauldronL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / pauldronR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / stackL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / stackR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / fanL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / fanR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / shinL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / footL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / tassetL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / footR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / head": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / pelvis": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / pauldronL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / pauldronR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / stackL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / stackR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / fanL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / fanR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / shinL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / footL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / tassetL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / footR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingR / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / head": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / pelvis": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / pauldronL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / pauldronR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / stackL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / stackR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / fanL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / fanR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / shinL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / footL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / tassetL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / footR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / head": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / pelvis": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / pauldronL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / pauldronR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / stackL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / stackR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / fanL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / fanR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / shinL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / footL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / tassetL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / footR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / chest": {
+   "minGap": 0.81,
+   "at": 0.0,
+   "where": [
+    -1.0,
+    3.73,
+    -5.01
+   ],
+   "frame": "chest"
+  },
+  "boom / head": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / pelvis": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / pauldronL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / pauldronR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / stackL": {
+   "minGap": 0.98,
+   "at": 0.42,
+   "where": [
+    1.64,
+    -0.03,
+    1.72
+   ],
+   "frame": "boom"
+  },
+  "boom / stackR": {
+   "minGap": 0.978,
+   "at": 0.42,
+   "where": [
+    -1.63,
+    -0.03,
+    1.72
+   ],
+   "frame": "boom"
+  },
+  "boom / fanL": {
+   "minGap": 0.991,
+   "at": 0.0,
+   "where": [
+    1.97,
+    -2.99,
+    1.73
+   ],
+   "frame": "boom"
+  },
+  "boom / fanR": {
+   "minGap": 0.992,
+   "at": 0.46,
+   "where": [
+    -2.03,
+    -4.79,
+    1.73
+   ],
+   "frame": "boom"
+  },
+  "boom / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / shinL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / footL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / tassetL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / footR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "boom / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / head": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / pelvis": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / pauldronL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / pauldronR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / stackL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / stackR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / fanL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / fanR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / shinL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / footL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / tassetL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / footR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / head": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / pelvis": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / pauldronL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / pauldronR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / stackL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / stackR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / fanL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / fanR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / shinL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / footL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / tassetL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / footR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / head": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / pelvis": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / pauldronL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / pauldronR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / stackL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / stackR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / fanL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / fanR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / shinL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / footL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / tassetL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / footR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "wingL / wingR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / outerR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / wingR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / wingL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / pack": {
+   "minGap": 0.141,
+   "at": 0.46,
+   "where": [
+    2.54,
+    5.52,
+    -6.38
+   ],
+   "frame": "pack"
+  },
+  "outerR / pack": {
+   "minGap": 0.113,
+   "at": 0.46,
+   "where": [
+    -2.5,
+    5.52,
+    -6.25
+   ],
+   "frame": "pack"
+  },
+  "outerL / prow": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerR / prow": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "outerL / boom": {
+   "minGap": 0.473,
+   "at": 0.46,
+   "where": [
+    2.52,
+    -2.36,
+    -0.42
+   ],
+   "frame": "boom"
+  },
+  "outerR / boom": {
+   "minGap": 0.464,
+   "at": 0.46,
+   "where": [
+    -2.5,
+    -2.27,
+    -0.59
+   ],
+   "frame": "boom"
+  },
+  "finL / wingL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / wingR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finL / outerL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "finR / outerR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "prow / pack": {
+   "minGap": 0.07,
+   "at": 0.46,
+   "where": [
+    0.27,
+    3.37,
+    -6.55
+   ],
+   "frame": "pack"
+  },
+  "boom / pack": {
+   "minGap": 0.025,
+   "at": 0.29,
+   "where": [
+    -1.13,
+    -3.2,
+    -6.33
+   ],
+   "frame": "pack"
+  },
+  "prow / boom": {
+   "minGap": 0.016,
+   "at": 0.5,
+   "where": [
+    0.65,
+    -9.0,
+    -0.71
+   ],
+   "frame": "boom"
+  },
+  "wingL / boom": {
+   "minGap": 0.555,
+   "at": 0.38,
+   "where": [
+    2.6,
+    -1.86,
+    0.23
+   ],
+   "frame": "boom"
+  },
+  "wingR / boom": {
+   "minGap": 0.556,
+   "at": 0.38,
+   "where": [
+    -2.6,
+    -1.82,
+    0.41
+   ],
+   "frame": "boom"
+  },
+  "nozzleL / shinL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "nozzleL / footL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "nozzleL / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "nozzleL / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "shroudL / shinL": {
+   "minGap": 0.293,
+   "at": 0.42,
+   "where": [
+    0.82,
+    -1.38,
+    -1.85
+   ],
+   "frame": "shinL"
+  },
+  "shroudL / footL": {
+   "minGap": 0.277,
+   "at": 0.54,
+   "where": [
+    1.4,
+    -1.41,
+    2.23
+   ],
+   "frame": "footL"
+  },
+  "shroudL / toeL": {
+   "minGap": 0.163,
+   "at": 1.0,
+   "where": [
+    1.37,
+    -0.9,
+    1.89
+   ],
+   "frame": "shroudL"
+  },
+  "shroudL / thighL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "podL / footL": {
+   "minGap": 0.727,
+   "at": 0.04,
+   "where": [
+    -0.95,
+    -2.38,
+    2.08
+   ],
+   "frame": "podL"
+  },
+  "podL / toeL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "podL / thighL": {
+   "minGap": 0.36,
+   "at": 1.0,
+   "where": [
+    -0.97,
+    3.04,
+    0.97
+   ],
+   "frame": "podL"
+  },
+  "podL / pack": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "nozzleL / podL": {
+   "minGap": 0.023,
+   "at": 0.75,
+   "where": [
+    -0.38,
+    -1.73,
+    0.98
+   ],
+   "frame": "podL"
+  },
+  "shroudL / podL": {
+   "minGap": 0.085,
+   "at": 0.46,
+   "where": [
+    0.58,
+    -0.64,
+    2.91
+   ],
+   "frame": "podL"
+  },
+  "podL / foreL": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "nozzleR / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "nozzleR / footR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "nozzleR / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "nozzleR / thighR": {
+   "minGap": 0.995,
+   "at": 0.5,
+   "where": [
+    0.97,
+    2.97,
+    1.14
+   ],
+   "frame": "nozzle"
+  },
+  "shroudR / shinR": {
+   "minGap": 0.303,
+   "at": 0.42,
+   "where": [
+    -0.86,
+    -1.4,
+    -1.83
+   ],
+   "frame": "shinR"
+  },
+  "shroudR / footR": {
+   "minGap": 0.272,
+   "at": 0.54,
+   "where": [
+    -1.51,
+    -1.34,
+    2.17
+   ],
+   "frame": "footR"
+  },
+  "shroudR / toeR": {
+   "minGap": 0.158,
+   "at": 1.0,
+   "where": [
+    -1.39,
+    -0.92,
+    1.87
+   ],
+   "frame": "shroudR"
+  },
+  "shroudR / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "podR / footR": {
+   "minGap": 0.763,
+   "at": 0.0,
+   "where": [
+    1.58,
+    -1.79,
+    2.8
+   ],
+   "frame": "podR"
+  },
+  "podR / toeR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "podR / thighR": {
+   "minGap": 0.336,
+   "at": 1.0,
+   "where": [
+    0.96,
+    3.06,
+    0.94
+   ],
+   "frame": "podR"
+  },
+  "podR / pack": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "nozzleR / podR": {
+   "minGap": 0.038,
+   "at": 0.54,
+   "where": [
+    0.48,
+    1.92,
+    0.9
+   ],
+   "frame": "podR"
+  },
+  "shroudR / podR": {
+   "minGap": 0.082,
+   "at": 0.42,
+   "where": [
+    0.73,
+    1.33,
+    1.62
+   ],
+   "frame": "podR"
+  },
+  "podR / foreR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "podL / podR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "shroudL / shroudR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / pauldronR": {
+   "minGap": 0.507,
+   "at": 0.58,
+   "where": [
+    -2.76,
+    -1.31,
+    2.65
+   ],
+   "frame": "pauldronR"
+  },
+  "gun / armR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / handR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / podR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / shroudR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / wingR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / outerR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "gun / pack": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / pauldronR": {
+   "minGap": 0.675,
+   "at": 0.58,
+   "where": [
+    -3.1,
+    -2.41,
+    2.5
+   ],
+   "frame": "pauldronR"
+  },
+  "slide / armR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / handR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / podR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / shroudR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / wingR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / outerR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / pack": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / chest": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / pauldronR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / armR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / handR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / thighR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / shinR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / tassetR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / podR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / shroudR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / wingR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / outerR": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "rotor / pack": {
+   "minGap": 1.0,
+   "at": null
+  },
+  "slide / foreR": {
+   "minGap": 0.47,
+   "at": 1.0,
+   "where": [
+    1.26,
+    0.52,
+    -0.01
+   ],
+   "frame": "slide"
+  },
+  "slide / gun": {
+   "minGap": 0.04,
+   "at": 0.54,
+   "where": [
+    0.95,
+    -1.7,
+    0.09
+   ],
+   "frame": "slide"
+  },
+  "rotor / slide": {
+   "minGap": 0.039,
+   "at": 0.12,
+   "where": [
+    0.07,
+    -5.16,
+    -0.29
+   ],
+   "frame": "slide"
+  }
+ }
+}
