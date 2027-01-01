@@ -1,0 +1,109 @@
+type Triple = [number, number, number]
+
+export type Drive =
+  | { type: 'input' }
+  | { type: 'follow'; of: string; gain: number; offset: number; from: number }
+  | { type: 'fourbar'; of: string; crank: Triple; rocker: Triple; coupler: number; branch: number }
+  | { type: 'channel'; channel: string; gain: number; offset: number }
+
+interface Link {
+  name: string
+  parent: string | null
+  at: Triple
+  axis: Triple
+  kind: 'hinge' | 'slide'
+  lo: number
+  hi: number
+  drive: Drive
+  shape: string
+}
+
+export interface Span {
+  name: string
+  a: string
+  pa: Triple
+  b: string
+  pb: Triple
+  side: Triple
+  radius: number
+  shape: string
+}
+
+interface Ram extends Span {
+  mat: string
+  stages: number
+  barrel: number
+  sleeve: number
+  lo: number
+  hi: number
+  hold: number
+}
+
+interface Bar extends Span {
+  length: number
+}
+
+interface Vent {
+  link: string
+  at: Triple
+  dir: Triple
+  size: number
+}
+
+interface Collider {
+  link: string
+  a: Triple
+  b: Triple
+  r: number
+}
+
+interface Body {
+  hipX: number
+  thigh: number
+  shin: number
+  ankle: number
+  toe: Triple
+  heel: number
+  tip: number
+  footHalf: number
+  kneePad: number
+  waist: number
+  chest: number
+  shoulder: Triple
+  upper: number
+  fore: number
+  fist: number
+  neck: Triple
+  head: number
+  stand: number
+}
+
+interface Mass {
+  kg: number
+  centre: Triple
+  inertia: Triple
+}
+
+interface Gear {
+  ring: number
+  pinion: number
+  teeth: number
+  y: number
+}
+
+interface Manifest {
+  version: number
+  name: string
+  clearance: number
+  body: Body
+  gear: Gear
+  glows: string[]
+  links: Link[]
+  rams: Ram[]
+  bars: Bar[]
+  vents: Vent[]
+  lamps: { link: string; at: Triple; glow: string }[]
+  colliders: Collider[]
+  mass?: Record<string, Mass>
+}
+

@@ -1,0 +1,340 @@
+{
+ "surfaces": {
+  "asphalt": {
+   "asset": "asphalt_02",
+   "source": "https://polyhaven.com/a/asphalt_02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "metres": 3.0,
+   "pixels": 2048,
+   "average": [
+    0.1043,
+    0.1026,
+    0.0906
+   ]
+  },
+  "broken": {
+   "asset": "road_damaged_2",
+   "source": "https://polyhaven.com/a/road_damaged_2",
+   "authors": [
+    "Dimitrios Savva"
+   ],
+   "metres": 2.2,
+   "pixels": 2048,
+   "average": [
+    0.0996,
+    0.0538,
+    0.0312
+   ]
+  },
+  "paving": {
+   "asset": "concrete_pavement_02",
+   "source": "https://polyhaven.com/a/concrete_pavement_02",
+   "authors": [
+    "Charlotte Baglioni"
+   ],
+   "metres": 1.8,
+   "pixels": 1024,
+   "average": [
+    0.2398,
+    0.1989,
+    0.159
+   ]
+  },
+  "concrete": {
+   "asset": "concrete_wall_006",
+   "source": "https://polyhaven.com/a/concrete_wall_006",
+   "authors": [
+    "Dario Barresi",
+    "Charlotte Baglioni"
+   ],
+   "metres": 2.0,
+   "pixels": 2048,
+   "average": [
+    0.1075,
+    0.0827,
+    0.0609
+   ]
+  },
+  "facade": {
+   "asset": "concrete_panels",
+   "source": "https://polyhaven.com/a/concrete_panels",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "metres": 8.0,
+   "pixels": 2048,
+   "average": [
+    0.3135,
+    0.2322,
+    0.1619
+   ]
+  },
+  "brick": {
+   "asset": "brick_wall_006",
+   "source": "https://polyhaven.com/a/brick_wall_006",
+   "authors": [
+    "Jan Burghardt"
+   ],
+   "metres": 3.0,
+   "pixels": 2048,
+   "average": [
+    0.4233,
+    0.1821,
+    0.092
+   ]
+  },
+  "plaster": {
+   "asset": "worn_plaster_wall",
+   "source": "https://polyhaven.com/a/worn_plaster_wall",
+   "authors": [
+    "Dimitrios Savva"
+   ],
+   "metres": 1.8,
+   "pixels": 2048,
+   "average": [
+    0.1823,
+    0.155,
+    0.1111
+   ]
+  },
+  "rubble": {
+   "asset": "rubble",
+   "source": "https://polyhaven.com/a/rubble",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "metres": 2.0,
+   "pixels": 2048,
+   "average": [
+    0.3564,
+    0.2902,
+    0.2466
+   ]
+  },
+  "grit": {
+   "asset": "concrete_debris",
+   "source": "https://polyhaven.com/a/concrete_debris",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "metres": 2.0,
+   "pixels": 2048,
+   "average": [
+    0.289,
+    0.2393,
+    0.1898
+   ]
+  },
+  "scorch": {
+   "asset": "burned_ground_01",
+   "source": "https://polyhaven.com/a/burned_ground_01",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "metres": 1.0,
+   "pixels": 1024,
+   "average": [
+    0.1321,
+    0.0982,
+    0.0705
+   ]
+  },
+  "rust": {
+   "asset": "rusty_metal_04",
+   "source": "https://polyhaven.com/a/rusty_metal_04",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "metres": 2.0,
+   "pixels": 1024,
+   "average": [
+    0.1032,
+    0.0697,
+    0.0519
+   ]
+  },
+  "steel": {
+   "asset": "metal_plate_02",
+   "source": "https://polyhaven.com/a/metal_plate_02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "metres": 2.0,
+   "pixels": 1024,
+   "average": [
+    0.0896,
+    0.0665,
+    0.0481
+   ]
+  },
+  "sheet": {
+   "asset": "rusty_corrugated_iron",
+   "source": "https://polyhaven.com/a/rusty_corrugated_iron",
+   "authors": [
+    "Charlotte Baglioni"
+   ],
+   "metres": 2.0,
+   "pixels": 1024,
+   "average": [
+    0.0977,
+    0.0231,
+    0.0096
+   ]
+  },
+  "shutter": {
+   "asset": "rusted_shutter",
+   "source": "https://polyhaven.com/a/rusted_shutter",
+   "authors": [
+    "Dimitrios Savva"
+   ],
+   "metres": 1.8,
+   "pixels": 1024,
+   "average": [
+    0.0342,
+    0.0282,
+    0.0337
+   ]
+  },
+  "floor": {
+   "asset": "concrete_floor_damaged_01",
+   "source": "https://polyhaven.com/a/concrete_floor_damaged_01",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "metres": 5.0,
+   "pixels": 1024,
+   "average": [
+    0.0788,
+    0.0579,
+    0.037
+   ]
+  },
+  "paint": {
+   "asset": "blue_metal_plate",
+   "source": "https://polyhaven.com/a/blue_metal_plate",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "metres": 2.5,
+   "pixels": 2048,
+   "average": [
+    0.0232,
+    0.0492,
+    0.0735
+   ],
+   "used": "mech detail"
+  },
+  "wear": {
+   "asset": "rusty_metal_02",
+   "source": "https://polyhaven.com/a/rusty_metal_02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "metres": 1.0,
+   "pixels": 2048,
+   "average": [
+    0.4121,
+    0.2866,
+    0.1327
+   ],
+   "used": "mech detail"
+  },
+  "grime": {
+   "asset": "green_metal_rust",
+   "source": "https://polyhaven.com/a/green_metal_rust",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "metres": 1.0,
+   "pixels": 2048,
+   "average": [
+    0.0498,
+    0.0739,
+    0.0342
+   ],
+   "used": "mech detail"
+  }
+ },
+ "models": {
+  "barrier": {
+   "asset": "concrete_road_barrier",
+   "source": "https://polyhaven.com/a/concrete_road_barrier",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "trianglesBefore": 60928,
+   "triangles": 4866,
+   "bytes": 770444
+  },
+  "block": {
+   "asset": "concrete_road_barrier_02",
+   "source": "https://polyhaven.com/a/concrete_road_barrier_02",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "trianglesBefore": 23822,
+   "triangles": 2858,
+   "bytes": 815760
+  },
+  "drum": {
+   "asset": "Barrel_01",
+   "source": "https://polyhaven.com/a/Barrel_01",
+   "authors": [
+    "Jorge Camacho"
+   ],
+   "trianglesBefore": 2682,
+   "triangles": 2682,
+   "bytes": 575204
+  },
+  "tyre": {
+   "asset": "old_tyre",
+   "source": "https://polyhaven.com/a/old_tyre",
+   "authors": [
+    "MP"
+   ],
+   "trianglesBefore": 2880,
+   "triangles": 2880,
+   "bytes": 660956
+  },
+  "cabinet": {
+   "asset": "utility_box_02",
+   "source": "https://polyhaven.com/a/utility_box_02",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "trianglesBefore": 6268,
+   "triangles": 6268,
+   "bytes": 445484
+  },
+  "hydrant": {
+   "asset": "fire_hydrant",
+   "source": "https://polyhaven.com/a/fire_hydrant",
+   "authors": [
+    "Gon\u00e7alo Fel\u00edcio"
+   ],
+   "trianglesBefore": 86316,
+   "triangles": 3446,
+   "bytes": 506900
+  },
+  "cooler": {
+   "asset": "exterior_aircon_unit",
+   "source": "https://polyhaven.com/a/exterior_aircon_unit",
+   "authors": [
+    "Monsta3D"
+   ],
+   "trianglesBefore": 18986,
+   "triangles": 3797,
+   "bytes": 1078276
+  }
+ },
+ "sky": {
+  "asset": "kloppenheim_07_puresky",
+  "source": "https://polyhaven.com/a/kloppenheim_07_puresky",
+  "authors": [
+   "Greg Zaal",
+   "Jarod Guest"
+  ]
+ }
+}

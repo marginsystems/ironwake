@@ -1,0 +1,32 @@
+{
+  "sky": { "asset": "kloppenheim_07_puresky", "azimuth": -110, "elevation": 32, "sky": 0.22, "tint": [0.62, 0.8, 1.25], "moon": [0.55, 0.72, 1.0], "strength": 2.2 },
+  "surfaces": {
+    "asphalt": { "asset": "asphalt_02", "size": "2k", "height": true },
+    "broken": { "asset": "road_damaged_2", "size": "2k" },
+    "paving": { "asset": "concrete_pavement_02", "size": "1k" },
+    "concrete": { "asset": "concrete_wall_006", "size": "2k" },
+    "facade": { "asset": "concrete_panels", "size": "2k" },
+    "brick": { "asset": "brick_wall_006", "size": "2k" },
+    "plaster": { "asset": "worn_plaster_wall", "size": "2k" },
+    "rubble": { "asset": "rubble", "size": "2k" },
+    "grit": { "asset": "concrete_debris", "size": "2k" },
+    "scorch": { "asset": "burned_ground_01", "size": "1k" },
+    "rust": { "asset": "rusty_metal_04", "size": "1k" },
+    "steel": { "asset": "metal_plate_02", "size": "1k" },
+    "sheet": { "asset": "rusty_corrugated_iron", "size": "1k" },
+    "shutter": { "asset": "rusted_shutter", "size": "1k" },
+    "floor": { "asset": "concrete_floor_damaged_01", "size": "1k" },
+    "paint": { "asset": "blue_metal_plate", "size": "2k", "raw": true },
+    "wear": { "asset": "rusty_metal_02", "size": "2k", "raw": true },
+    "grime": { "asset": "green_metal_rust", "size": "2k", "raw": true }
+  },
+  "models": {
+    "barrier": { "asset": "concrete_road_barrier", "size": "1k", "keep": 0.08 },
+    "block": { "asset": "concrete_road_barrier_02", "size": "1k", "keep": 0.12 },
+    "drum": { "asset": "Barrel_01", "size": "1k" },
+    "tyre": { "asset": "old_tyre", "size": "1k" },
+    "cabinet": { "asset": "utility_box_02", "size": "1k" },
+    "hydrant": { "asset": "fire_hydrant", "size": "1k", "keep": 0.12, "only": ["fire_hydrant_aged", "fire_hydrant_cap_01_aged", "fire_hydrant_cap_02_aged", "fire_hydrant_cap_03_aged"] },
+    "cooler": { "asset": "exterior_aircon_unit", "size": "1k", "keep": 0.4, "only": ["exterior_aircon_unit_rusted"] }
+  }
+}

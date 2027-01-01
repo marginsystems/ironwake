@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ironwake</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="A giant mech wakes in a burning city at night"></canvas>
+    <div id="title" aria-hidden="true">IRONWAKE</div>
+    <div id="veil">
+      <h1>IRONWAKE</h1>
+      <div class="meter"><div id="fill"></div></div>
+      <p id="status" role="status">Waking the machine</p>
+    </div>
+    <div id="bar">
+      <button id="play" type="button">Pause</button>
+      <div id="track" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="30"><div id="head"></div></div>
+      <span id="time">0.0 / 30 s</span>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

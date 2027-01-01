@@ -1,0 +1,623 @@
+{
+ "preflight": {
+  "knee": {
+   "samples": 177,
+   "couplerToPivotShaft": 0.3922
+  },
+  "elbow": {
+   "samples": 177,
+   "couplerToPivotShaft": 0.2779
+  }
+ },
+ "clearance": 0.02,
+ "allowed": "pins, shafts, clevis ears and hoses (tags mount and hose); small trim is left out of the STEP files",
+ "checks": 471,
+ "pairs": {
+  "kneeL linkage: couplerLo / thighL": {
+   "poses": 9,
+   "minGap": 0.15,
+   "overlap": 0.0,
+   "pose": {
+    "shinL": 0.05
+   },
+   "where": "coupler:"
+  },
+  "kneeL linkage: couplerLo / rockerL": {
+   "poses": 9,
+   "minGap": 0.03,
+   "overlap": 0.0,
+   "pose": {
+    "shinL": 0.05
+   },
+   "where": "coupler:brass#1/frame#5"
+  },
+  "kneeL linkage: kneeLo / thighL": {
+   "poses": 9,
+   "minGap": 0.0353,
+   "overlap": 0.0,
+   "pose": {
+    "shinL": 2.0
+   },
+   "where": "knee_barrel:brass#5/frame#2"
+  },
+  "kneeL linkage: kneeLo / shinL": {
+   "poses": 9,
+   "minGap": 0.1114,
+   "overlap": 0.0,
+   "pose": {
+    "shinL": 2.0
+   },
+   "where": "knee_rod:frame#0/frame#4"
+  },
+  "kneeL linkage: kneeLo / kneeLi": {
+   "poses": 9,
+   "minGap": 0.138,
+   "overlap": 0.0,
+   "pose": {
+    "shinL": 2.0
+   },
+   "where": "knee_barrel:steel#7/steel#7"
+  },
+  "kneeL linkage: rockerL / thighL": {
+   "poses": 9,
+   "minGap": 0.0687,
+   "overlap": 0.0,
+   "pose": {
+    "shinL": 2.0
+   },
+   "where": "rocker:frame#5/frame#0"
+  },
+  "kneeL linkage: rockerL / shinL": {
+   "poses": 9,
+   "minGap": 0.1072,
+   "overlap": 0.0,
+   "pose": {
+    "shinL": 2.0
+   },
+   "where": "rocker:frame#4/frame#4"
+  },
+  "kneeL linkage: thighL / shinL": {
+   "poses": 9,
+   "minGap": 0.026,
+   "overlap": 0.0,
+   "pose": {
+    "shinL": 0.05
+   },
+   "where": "thighL:frame#0/steel#0"
+  },
+  "elbowL linkage: elbowBarLo / armL": {
+   "poses": 9,
+   "minGap": 0.1322,
+   "overlap": 0.0,
+   "pose": {
+    "foreL": -0.05
+   },
+   "where": "elbowBar:brass#2/frame#0"
+  },
+  "elbowL linkage: elbowBarLo / elbowL": {
+   "poses": 9,
+   "minGap": 0.03,
+   "overlap": 0.0,
+   "pose": {
+    "foreL": -1.95
+   },
+   "where": "elbowBar:brass#1/frame#4"
+  },
+  "elbowL linkage: tricepsL / armL": {
+   "poses": 9,
+   "minGap": 0.064,
+   "overlap": 0.0,
+   "pose": {
+    "foreL": -1.95
+   },
+   "where": "triceps_barrel:steel#7/frame#2"
+  },
+  "elbowL linkage: tricepsL / foreL": {
+   "poses": 9,
+   "minGap": 0.0543,
+   "overlap": 0.0,
+   "pose": {
+    "foreL": -1.95
+   },
+   "where": "triceps_rod:frame#0/frame#2"
+  },
+  "elbowL linkage: elbowL / armL": {
+   "poses": 9,
+   "minGap": 0.0616,
+   "overlap": 0.0,
+   "pose": {
+    "foreL": -1.95
+   },
+   "where": "elbow:frame#3/frame#1"
+  },
+  "elbowL linkage: elbowL / foreL": {
+   "poses": 9,
+   "minGap": 0.0903,
+   "overlap": 0.0,
+   "pose": {
+    "foreL": -1.95
+   },
+   "where": "elbow:frame#3/frame#2"
+  },
+  "elbowL linkage: armL / foreL": {
+   "poses": 9,
+   "minGap": 0.0168,
+   "overlap": 0.0,
+   "pose": {
+    "foreL": -1.95
+   },
+   "where": "armL:frame#0/steel#0"
+  },
+  "ankleL: calfLo / shinL": {
+   "poses": 7,
+   "minGap": 0.0782,
+   "overlap": 0.0,
+   "pose": {
+    "ankleL": -0.85
+   },
+   "where": "calf_barrel:frame#2/frame#9"
+  },
+  "ankleL: calfLo / footL": {
+   "poses": 7,
+   "minGap": 0.15,
+   "overlap": 0.0,
+   "pose": {
+    "ankleL": -0.85
+   },
+   "where": "calf_rod:"
+  },
+  "ankleL: shinL / footL": {
+   "poses": 7,
+   "minGap": 0.0478,
+   "overlap": 0.0,
+   "pose": {
+    "ankleL": -0.85
+   },
+   "where": "shinL:dark#13/frame#3"
+  },
+  "toeL: toeRamLo / footL": {
+   "poses": 6,
+   "minGap": 0.0587,
+   "overlap": 0.0,
+   "pose": {
+    "toeL": -1.15
+   },
+   "where": "toeRam_barrel:brass#4/armor#10"
+  },
+  "toeL: toeRamLo / toeL": {
+   "poses": 6,
+   "minGap": 0.1064,
+   "overlap": 0.0,
+   "pose": {
+    "toeL": 0.2
+   },
+   "where": "toeRam_rod:frame#0/armor#2"
+  },
+  "toeL: footL / toeL": {
+   "poses": 6,
+   "minGap": 0.0406,
+   "overlap": 0.0,
+   "pose": {
+    "toeL": -0.07
+   },
+   "where": "footL:frame#3/armor#2"
+  },
+  "doorL: doorL / chest": {
+   "poses": 5,
+   "minGap": 0.03,
+   "overlap": 0.0,
+   "pose": {
+    "doors": 0.0
+   },
+   "where": "doorL:dark#0/frame#4"
+  },
+  "doorL: doorL / iris": {
+   "poses": 5,
+   "minGap": 0.13,
+   "overlap": 0.0,
+   "pose": {
+    "doors": 0.0
+   },
+   "where": "doorL:dark#0/brass#1"
+  },
+  "stackL: stackL / chest": {
+   "poses": 4,
+   "minGap": 0.02,
+   "overlap": 0.0,
+   "pose": {
+    "stacks": 0.667
+   },
+   "where": "stackL:brass#3/frame#8"
+  },
+  "fanL: fanL / chest": {
+   "poses": 3,
+   "minGap": 0.0299,
+   "overlap": 0.0,
+   "pose": {
+    "fans": 1.0
+   },
+   "where": "fan:frame#3/dark#23"
+  },
+  "gripL: fingerL0 / fingerL1": {
+   "poses": 5,
+   "minGap": 0.08,
+   "overlap": 0.0,
+   "pose": {
+    "gripL": 1.0
+   },
+   "where": "fingerL:armor#2/armor#2"
+  },
+  "gripL: tipL0 / tipL1": {
+   "poses": 5,
+   "minGap": 0.12,
+   "overlap": 0.0,
+   "pose": {
+    "gripL": 1.0
+   },
+   "where": "tipL:dark#2/dark#2"
+  },
+  "gripL: tipL1 / handL": {
+   "poses": 5,
+   "minGap": 0.15,
+   "overlap": 0.0,
+   "pose": {
+    "gripL": 0.0
+   },
+   "where": "tipL:"
+  },
+  "kneeR linkage: couplerRo / thighR": {
+   "poses": 9,
+   "minGap": 0.15,
+   "overlap": 0.0,
+   "pose": {
+    "shinR": 0.05
+   },
+   "where": "coupler:"
+  },
+  "kneeR linkage: couplerRo / rockerR": {
+   "poses": 9,
+   "minGap": 0.03,
+   "overlap": 0.0,
+   "pose": {
+    "shinR": 0.05
+   },
+   "where": "coupler:brass#1/frame#5"
+  },
+  "kneeR linkage: kneeRo / thighR": {
+   "poses": 9,
+   "minGap": 0.0353,
+   "overlap": 0.0,
+   "pose": {
+    "shinR": 2.0
+   },
+   "where": "knee_barrel:brass#5/frame#2"
+  },
+  "kneeR linkage: kneeRo / shinR": {
+   "poses": 9,
+   "minGap": 0.1114,
+   "overlap": 0.0,
+   "pose": {
+    "shinR": 2.0
+   },
+   "where": "knee_rod:frame#0/frame#4"
+  },
+  "kneeR linkage: kneeRo / kneeRi": {
+   "poses": 9,
+   "minGap": 0.138,
+   "overlap": 0.0,
+   "pose": {
+    "shinR": 2.0
+   },
+   "where": "knee_barrel:steel#7/steel#7"
+  },
+  "kneeR linkage: rockerR / thighR": {
+   "poses": 9,
+   "minGap": 0.0687,
+   "overlap": 0.0,
+   "pose": {
+    "shinR": 2.0
+   },
+   "where": "rocker:frame#3/frame#0"
+  },
+  "kneeR linkage: rockerR / shinR": {
+   "poses": 9,
+   "minGap": 0.1072,
+   "overlap": 0.0,
+   "pose": {
+    "shinR": 2.0
+   },
+   "where": "rocker:frame#4/frame#4"
+  },
+  "kneeR linkage: thighR / shinR": {
+   "poses": 9,
+   "minGap": 0.026,
+   "overlap": 0.0,
+   "pose": {
+    "shinR": 0.05
+   },
+   "where": "thighR:frame#0/steel#0"
+  },
+  "elbowR linkage: elbowBarRo / armR": {
+   "poses": 9,
+   "minGap": 0.1322,
+   "overlap": 0.0,
+   "pose": {
+    "foreR": -0.05
+   },
+   "where": "elbowBar:brass#2/frame#1"
+  },
+  "elbowR linkage: elbowBarRo / elbowR": {
+   "poses": 9,
+   "minGap": 0.03,
+   "overlap": 0.0,
+   "pose": {
+    "foreR": -1.95
+   },
+   "where": "elbowBar:brass#1/frame#4"
+  },
+  "elbowR linkage: tricepsR / armR": {
+   "poses": 9,
+   "minGap": 0.064,
+   "overlap": 0.0,
+   "pose": {
+    "foreR": -1.95
+   },
+   "where": "triceps_barrel:steel#7/frame#2"
+  },
+  "elbowR linkage: tricepsR / foreR": {
+   "poses": 9,
+   "minGap": 0.0543,
+   "overlap": 0.0,
+   "pose": {
+    "foreR": -1.95
+   },
+   "where": "triceps_rod:frame#0/frame#2"
+  },
+  "elbowR linkage: elbowR / armR": {
+   "poses": 9,
+   "minGap": 0.0616,
+   "overlap": 0.0,
+   "pose": {
+    "foreR": -1.95
+   },
+   "where": "elbow:frame#3/frame#0"
+  },
+  "elbowR linkage: elbowR / foreR": {
+   "poses": 9,
+   "minGap": 0.0903,
+   "overlap": 0.0,
+   "pose": {
+    "foreR": -1.95
+   },
+   "where": "elbow:frame#3/frame#2"
+  },
+  "elbowR linkage: armR / foreR": {
+   "poses": 9,
+   "minGap": 0.0168,
+   "overlap": 0.0,
+   "pose": {
+    "foreR": -1.95
+   },
+   "where": "armR:frame#0/steel#0"
+  },
+  "ankleR: calfRo / shinR": {
+   "poses": 7,
+   "minGap": 0.0782,
+   "overlap": 0.0,
+   "pose": {
+    "ankleR": -0.85
+   },
+   "where": "calf_barrel:frame#2/frame#9"
+  },
+  "ankleR: calfRo / footR": {
+   "poses": 7,
+   "minGap": 0.15,
+   "overlap": 0.0,
+   "pose": {
+    "ankleR": -0.85
+   },
+   "where": "calf_rod:"
+  },
+  "ankleR: shinR / footR": {
+   "poses": 7,
+   "minGap": 0.0478,
+   "overlap": 0.0,
+   "pose": {
+    "ankleR": -0.85
+   },
+   "where": "shinR:dark#13/frame#3"
+  },
+  "toeR: toeRamRo / footR": {
+   "poses": 6,
+   "minGap": 0.0587,
+   "overlap": 0.0,
+   "pose": {
+    "toeR": -1.15
+   },
+   "where": "toeRam_barrel:brass#4/armor#10"
+  },
+  "toeR: toeRamRo / toeR": {
+   "poses": 6,
+   "minGap": 0.1064,
+   "overlap": 0.0,
+   "pose": {
+    "toeR": 0.2
+   },
+   "where": "toeRam_rod:frame#0/armor#3"
+  },
+  "toeR: footR / toeR": {
+   "poses": 6,
+   "minGap": 0.0406,
+   "overlap": 0.0,
+   "pose": {
+    "toeR": -0.07
+   },
+   "where": "footR:frame#3/armor#2"
+  },
+  "doorR: doorR / chest": {
+   "poses": 5,
+   "minGap": 0.03,
+   "overlap": 0.0,
+   "pose": {
+    "doors": 0.0
+   },
+   "where": "doorR:dark#0/frame#4"
+  },
+  "doorR: doorR / iris": {
+   "poses": 5,
+   "minGap": 0.13,
+   "overlap": 0.0,
+   "pose": {
+    "doors": 0.0
+   },
+   "where": "doorR:dark#0/brass#3"
+  },
+  "stackR: stackR / chest": {
+   "poses": 4,
+   "minGap": 0.02,
+   "overlap": 0.0,
+   "pose": {
+    "stacks": 0.667
+   },
+   "where": "stackR:brass#3/frame#11"
+  },
+  "fanR: fanR / chest": {
+   "poses": 3,
+   "minGap": 0.0299,
+   "overlap": 0.0,
+   "pose": {
+    "fans": 1.0
+   },
+   "where": "fan:frame#3/dark#29"
+  },
+  "gripR: fingerR0 / fingerR1": {
+   "poses": 5,
+   "minGap": 0.08,
+   "overlap": 0.0,
+   "pose": {
+    "gripR": 1.0
+   },
+   "where": "fingerR:armor#2/armor#2"
+  },
+  "gripR: tipR0 / tipR1": {
+   "poses": 5,
+   "minGap": 0.12,
+   "overlap": 0.0,
+   "pose": {
+    "gripR": 1.0
+   },
+   "where": "tipR:dark#2/dark#2"
+  },
+  "gripR: tipR1 / handR": {
+   "poses": 5,
+   "minGap": 0.15,
+   "overlap": 0.0,
+   "pose": {
+    "gripR": 0.0
+   },
+   "where": "tipR:"
+  },
+  "torso: backL / chest": {
+   "poses": 7,
+   "minGap": 0.1267,
+   "overlap": 0.0,
+   "pose": {
+    "chest": -0.2
+   },
+   "where": "back_rod:frame#0/dark#31"
+  },
+  "torso: backL / waist": {
+   "poses": 7,
+   "minGap": 0.0783,
+   "overlap": 0.0,
+   "pose": {
+    "chest": 0.55
+   },
+   "where": "back_barrel:brass#4/frame#4"
+  },
+  "torso: gutL / chest": {
+   "poses": 7,
+   "minGap": 0.1039,
+   "overlap": 0.0,
+   "pose": {
+    "chest": 0.55
+   },
+   "where": "gut_barrel:steel#7/dark#30"
+  },
+  "torso: gutL / waist": {
+   "poses": 7,
+   "minGap": 0.1099,
+   "overlap": 0.0,
+   "pose": {
+    "chest": 0.55
+   },
+   "where": "gut_barrel:frame#0/frame#5"
+  },
+  "torso: backR / chest": {
+   "poses": 7,
+   "minGap": 0.1267,
+   "overlap": 0.0,
+   "pose": {
+    "chest": -0.2
+   },
+   "where": "back_rod:frame#0/dark#31"
+  },
+  "torso: gutR / waist": {
+   "poses": 7,
+   "minGap": 0.1099,
+   "overlap": 0.0,
+   "pose": {
+    "chest": 0.55
+   },
+   "where": "gut_barrel:frame#0/frame#7"
+  },
+  "torso lean: backL / chest": {
+   "poses": 3,
+   "minGap": 0.1223,
+   "overlap": 0.0,
+   "pose": {
+    "chest": 0.55,
+    "lean": 0.14
+   },
+   "where": "back_rod:frame#0/dark#31"
+  },
+  "torso lean: gutR / chest": {
+   "poses": 3,
+   "minGap": 0.0691,
+   "overlap": 0.0,
+   "pose": {
+    "chest": 0.55,
+    "lean": 0.14
+   },
+   "where": "gut_barrel:steel#7/dark#17"
+  },
+  "torso lean: gutL / waist": {
+   "poses": 3,
+   "minGap": 0.107,
+   "overlap": 0.0,
+   "pose": {
+    "chest": 0.55,
+    "lean": -0.14
+   },
+   "where": "gut_barrel:frame#0/frame#5"
+  },
+  "visor: visor / head": {
+   "poses": 5,
+   "minGap": 0.0561,
+   "overlap": 0.0,
+   "pose": {
+    "visor": 0.5
+   },
+   "where": "visor:frame#2/armor#22"
+  },
+  "iris: iris / chest": {
+   "poses": 3,
+   "minGap": 0.0911,
+   "overlap": 0.0,
+   "pose": {
+    "iris": 1.0
+   },
+   "where": "iris:brass#5/glow_core#59"
+  }
+ }
+}
